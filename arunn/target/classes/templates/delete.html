@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmpHub — Delete Employee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1a2236; --teal: #00c9a7;
+      --coral: #ff6b6b; --coral-dk: #e55555;
+      --cream: #f8fafc; --white: #ffffff;
+      --border: #e2e8f0; --text-main: #1e293b; --text-sub: #64748b;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); min-height: 100vh; }
+
+    header {
+      background: var(--navy); height: 64px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; color: #fff; }
+    .brand span { color: var(--teal); }
+    .back-link {
+      color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem;
+      display: flex; align-items: center; gap: 6px; transition: color .18s;
+    }
+    .back-link:hover { color: var(--teal); }
+
+    .wrapper { max-width: 540px; margin: 48px auto; padding: 0 20px; }
+
+    .page-head { margin-bottom: 28px; }
+    .page-head h1 { font-size: 1.6rem; font-weight: 800; color: var(--text-main); }
+    .page-head p  { font-size: .88rem; color: var(--text-sub); margin-top: 4px; }
+
+    .card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07); overflow: hidden;
+    }
+    .card-header {
+      background: linear-gradient(90deg, var(--coral), var(--coral-dk));
+      padding: 20px 28px; display: flex; align-items: center; gap: 14px;
+    }
+    .card-header-icon {
+      width: 44px; height: 44px; background: rgba(255,255,255,.2);
+      border-radius: 11px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+    }
+    .card-header h2 { font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .card-header p  { font-size: .8rem; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+    /* Danger zone */
+    .danger-zone {
+      margin: 24px 28px 0;
+      border: 1.5px dashed rgba(255,107,107,.4);
+      border-radius: 10px; padding: 16px 18px;
+      background: rgba(255,107,107,.04);
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .danger-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .danger-zone h4 { font-size: .88rem; color: var(--coral-dk); margin-bottom: 5px; }
+    .danger-zone p  { font-size: .82rem; color: var(--text-sub); line-height: 1.55; }
+
+    .form-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    label {
+      font-size: .8rem; font-weight: 600; color: var(--text-sub);
+      letter-spacing: .3px;
+    }
+    input {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px; font-size: .92rem;
+      font-family: inherit; color: var(--text-main);
+      background: var(--cream); outline: none;
+      transition: all .18s ease;
+    }
+    input:focus {
+      border-color: var(--coral);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(255,107,107,.12);
+    }
+    input::placeholder { color: #b0bec5; }
+
+    .form-footer {
+      padding: 20px 28px; border-top: 1.5px solid var(--border);
+      display: flex; gap: 12px; align-items: center;
+    }
+    .btn-danger {
+      background: var(--coral); color: var(--white);
+      border: none; padding: 11px 28px; border-radius: 9px;
+      font-size: .92rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: all .18s ease;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-danger:hover {
+      background: var(--coral-dk);
+      box-shadow: 0 4px 14px rgba(255,107,107,.35);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent; border: 1.5px solid var(--border);
+      color: var(--text-sub); padding: 11px 22px; border-radius: 9px;
+      font-size: .9rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: all .18s ease;
+      text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn-secondary:hover { border-color: #94a3b8; color: var(--text-main); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Emp<span>Hub</span></div>
+  <a class="back-link" href="home">← Back to Home</a>
+</header>
+
+<div class="wrapper">
+
+  <div class="page-head">
+    <h1>Delete Employee</h1>
+    <p>Remove an employee record permanently from the system.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🗑️</div>
+      <div>
+        <h2>Remove Employee Record</h2>
+        <p>This action cannot be undone</p>
+      </div>
+    </div>
+
+    <div class="danger-zone">
+      <div class="danger-icon">⚠️</div>
+      <div>
+        <h4>Permanent Action</h4>
+        <p>Deleting an employee record will remove all associated data permanently. Please verify the Employee ID carefully before proceeding.</p>
+      </div>
+    </div>
+
+    <form action="deleteEmployee" method="post">
+      <div class="form-body">
+        <div class="form-group">
+          <label>Employee ID *</label>
+          <input type="number" name="id" placeholder="Enter the Employee ID to delete" required>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="btn-danger">🗑️ Delete Employee</button>
+        <a href="home" class="btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</div>
+</body>
+</html>

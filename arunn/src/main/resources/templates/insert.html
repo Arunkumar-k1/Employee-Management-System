@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmpHub — Add Employee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1a2236; --teal: #00c9a7; --teal-dk: #00a98c;
+      --coral: #ff6b6b; --cream: #f8fafc; --white: #ffffff;
+      --border: #e2e8f0; --text-main: #1e293b; --text-sub: #64748b;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); min-height: 100vh; }
+
+    /* Header */
+    header {
+      background: var(--navy); height: 64px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; color: #fff; }
+    .brand span { color: var(--teal); }
+    .back-link {
+      color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem;
+      display: flex; align-items: center; gap: 6px; transition: color .18s;
+    }
+    .back-link:hover { color: var(--teal); }
+
+    /* Page wrapper */
+    .wrapper { max-width: 760px; margin: 48px auto; padding: 0 20px; }
+
+    /* Page heading */
+    .page-head { margin-bottom: 28px; }
+    .page-head h1 { font-size: 1.6rem; font-weight: 800; color: var(--text-main); }
+    .page-head p  { font-size: .88rem; color: var(--text-sub); margin-top: 4px; }
+
+    /* Card */
+    .card {
+      background: var(--white); border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      overflow: hidden;
+    }
+    .card-header {
+      background: linear-gradient(90deg, var(--teal), var(--teal-dk));
+      padding: 20px 28px; display: flex; align-items: center; gap: 14px;
+    }
+    .card-header-icon {
+      width: 44px; height: 44px; background: rgba(255,255,255,.2);
+      border-radius: 11px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+    }
+    .card-header h2 { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .card-header p  { font-size: .8rem; color: rgba(26,34,54,.65); margin-top: 2px; }
+
+    /* Form grid */
+    .form-body { padding: 32px 28px; }
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: .8rem; font-weight: 600; color: var(--text-sub);
+      letter-spacing: .3px; display: flex; align-items: center; gap: 4px;
+    }
+    label .req { color: var(--coral); font-weight: 700; }
+    input, select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: .92rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--cream);
+      outline: none;
+      transition: all .18s ease;
+    }
+    input:focus, select:focus {
+      border-color: var(--teal);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(0,201,167,.12);
+    }
+    input::placeholder { color: #b0bec5; }
+
+    /* Footer */
+    .form-footer {
+      padding: 20px 28px;
+      border-top: 1.5px solid var(--border);
+      display: flex; gap: 12px; align-items: center;
+    }
+    .btn-primary {
+      background: var(--teal); color: var(--navy);
+      border: none; padding: 11px 28px; border-radius: 9px;
+      font-size: .92rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: all .18s ease;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--teal-dk);
+      box-shadow: 0 4px 14px rgba(0,201,167,.3);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent; border: 1.5px solid var(--border);
+      color: var(--text-sub); padding: 11px 22px; border-radius: 9px;
+      font-size: .9rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: all .18s ease;
+    }
+    .btn-secondary:hover { border-color: #94a3b8; color: var(--text-main); }
+
+    /* Field hint */
+    .hint { font-size: .75rem; color: var(--text-sub); margin-top: 2px; }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .wrapper { margin: 24px auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Emp<span>Hub</span></div>
+  <a class="back-link" href="home">← Back to Home</a>
+</header>
+
+<div class="wrapper">
+
+  <div class="page-head">
+    <h1>Add New Employee</h1>
+    <p>Complete the form below to register a new employee in the system.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">➕</div>
+      <div>
+        <h2>Employee Registration</h2>
+        <p>Fields marked with <strong>*</strong> are required</p>
+      </div>
+    </div>
+
+    <form action="save" method="post">
+      <div class="form-body">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Employee ID <span class="req">*</span></label>
+            <input type="number" name="id" placeholder="e.g. 1007" required>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" name="name" placeholder="e.g. Priya Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label>Salary (₹) <span class="req">*</span></label>
+            <input type="number" name="salary" placeholder="e.g. 75000" required>
+            <div class="hint">Annual CTC in rupees</div>
+          </div>
+
+          <div class="form-group">
+            <label>Department <span class="req">*</span></label>
+            <select name="dept" required>
+              <option value="" disabled selected>Select department…</option>
+              <option>Engineering</option>
+              <option>HR</option>
+              <option>Marketing</option>
+              <option>Finance</option>
+              <option>Operations</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="btn-primary">💾 Save Employee</button>
+        <button type="reset" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+</body>
+</html>

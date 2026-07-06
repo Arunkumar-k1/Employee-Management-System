@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmpHub — Result</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1a2236; --teal: #00c9a7; --teal-dk: #00a98c;
+      --coral: #ff6b6b; --cream: #f8fafc; --white: #ffffff;
+      --border: #e2e8f0; --text-main: #1e293b; --text-sub: #64748b;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    header {
+      background: var(--navy); height: 64px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; color: #fff; }
+    .brand span { color: var(--teal); }
+
+    /* Centered result layout */
+    .result-page {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 40px 20px;
+    }
+    .result-card {
+      background: var(--white); border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+      padding: 52px 48px; text-align: center;
+      max-width: 480px; width: 100%;
+    }
+
+    /* Icon ring */
+    .result-icon-wrap {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+    }
+    .icon-success { background: rgba(0,201,167,.12); }
+    .icon-error   { background: rgba(255,107,107,.12); }
+
+    /* Animated check ring */
+    .ring {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 3px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem;
+      animation: popIn .4s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .ring.error { border-color: var(--coral); }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .result-title {
+      font-size: 1.4rem; font-weight: 800; color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .result-message {
+      font-size: 1rem; color: var(--text-sub);
+      line-height: 1.65; margin-bottom: 32px;
+    }
+    /* Thymeleaf-bound message */
+    .result-message-dynamic {
+      font-size: 1rem; color: var(--text-sub);
+      line-height: 1.65; margin-bottom: 32px;
+      padding: 14px 18px;
+      border-radius: 9px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: var(--navy);
+      text-decoration: none; padding: 12px 28px;
+      border-radius: 9px; font-size: .92rem; font-weight: 700;
+      transition: all .18s ease; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--teal-dk);
+      box-shadow: 0 4px 14px rgba(0,201,167,.3);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent; border: 1.5px solid var(--border);
+      color: var(--text-sub); text-decoration: none;
+      padding: 12px 22px; border-radius: 9px;
+      font-size: .9rem; font-weight: 600;
+      transition: all .18s ease; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: #94a3b8; color: var(--text-main); }
+
+    /* Divider */
+    .divider {
+      width: 48px; height: 3px; border-radius: 2px;
+      background: var(--teal); margin: 0 auto 20px;
+    }
+
+    @media (max-width: 480px) {
+      .result-card { padding: 36px 24px; }
+      .actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Emp<span>Hub</span></div>
+</header>
+
+<div class="result-page">
+  <div class="result-card">
+
+    <!-- Success ring (shown by default; swap to .ring.error for errors in your controller) -->
+    <div class="ring">✅</div>
+
+    <div class="divider"></div>
+
+    <div class="result-title">Operation Complete</div>
+
+    <!-- Thymeleaf-bound message from the controller model -->
+    <div class="result-message-dynamic" th:text="${message}">
+      Your request was processed successfully.
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="/home">🏠 Back to Home</a>
+      <a class="btn-secondary" href="/view">👥 View Employees</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
